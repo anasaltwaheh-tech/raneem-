@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Raneem 🌹</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #642044, #240d28, #100817);
+  font-family: Georgia, serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+h1 {
+  font-size: clamp(55px, 12vw, 110px);
+  color: #ffd6ed;
+  letter-spacing: 12px;
+  text-shadow:
+    0 0 10px #ff8acb,
+    0 0 30px #ff3e9d,
+    0 0 60px #ff1493;
+  animation: glow 2s infinite alternate;
+  z-index: 2;
+}
+
+.subtitle {
+  color: #ffd2e9;
+  font-size: 20px;
+  letter-spacing: 5px;
+  margin-top: 20px;
+  text-shadow: 0 0 15px pink;
+}
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 10px pink, 0 0 25px hotpink;
+    transform: scale(1);
+  }
+  to {
+    text-shadow: 0 0 30px white, 0 0 65px deeppink;
+    transform: scale(1.05);
+  }
+}
+
+.flower {
+  position: absolute;
+  font-size: 45px;
+  animation: float 5s ease-in-out infinite;
+  filter: drop-shadow(0 0 12px #ff69b4);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-10deg); }
+  50% { transform: translateY(-35px) rotate(15deg); }
+}
+
+.petal {
+  position: absolute;
+  top: -50px;
+  color: pink;
+  font-size: 25px;
+  animation: fall linear infinite;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% { opacity: 1; }
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.heart {
+  position: absolute;
+  bottom: 12%;
+  font-size: 30px;
+  animation: heartbeat 1.5s infinite;
+  color: #ff8acb;
+  text-shadow: 0 0 20px pink;
+}
+
+@keyframes heartbeat {
+  50% { transform: scale(1.5); }
+}
+
+.glow {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 15px white, 0 0 30px pink;
+  animation: sparkle 2s infinite alternate;
+}
+
+@keyframes sparkle {
+  from { opacity: .2; transform: scale(.5); }
+  to { opacity: 1; transform: scale(1.8); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="flower" style="top:8%;left:8%">🌹</div>
+<div class="flower" style="top:18%;right:10%">🌸</div>
+<div class="flower" style="bottom:15%;left:12%">🌷</div>
+<div class="flower" style="bottom:12%;right:12%">🌺</div>
+<div class="flower" style="top:45%;left:5%">🌹</div>
+<div class="flower" style="top:45%;right:5%">🌸</div>
+<div class="flower" style="top:3%;left:45%">💐</div>
+<div class="flower" style="bottom:3%;left:45%">🌹</div>
+
+<h1>RANEEM</h1>
+<div class="subtitle">HAPPY BIRTHDAY ♡</div>
+<div class="heart">♥</div>
+
+<script>
+const flowers = ["🌸", "🌹", "🌷", "💮", "🌺", "💕"];
+
+for (let i = 0; i < 35; i++) {
+  const petal = document.createElement("div");
+  petal.className = "petal";
+  petal.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+
+  petal.style.left = Math.random() * 100 + "vw";
+  petal.style.animationDuration = (5 + Math.random() * 8) + "s";
+  petal.style.animationDelay = Math.random() * 8 + "s";
+  petal.style.fontSize = (15 + Math.random() * 25) + "px";
+
+  document.body.appendChild(petal);
+}
+
+for (let i = 0; i < 25; i++) {
+  const star = document.createElement("div");
+  star.className = "glow";
+  star.style.left = Math.random() * 100 + "vw";
+  star.style.top = Math.random() * 100 + "vh";
+  star.style.animationDelay = Math.random() * 3 + "s";
+  document.body.appendChild(star);
+}
+</script>
+
+</body>
+</html>
